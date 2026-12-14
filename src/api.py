@@ -6,7 +6,8 @@ from pydantic import BaseModel
 import time
 from fastapi import Request, Response
 from prometheus_client import (Counter, Gauge, Histogram, generate_latest, CONTENT_TYPE_LATEST,)
-
+from pathlib import Path
+from fastapi.responses import HTMLResponse
 
 app = FastAPI(title="Sneaker Resale Price API")
 model = joblib.load("models/model.pkl")
@@ -70,9 +71,12 @@ class PriceInput(BaseModel):
     brand_mean_price_usd: float  # brand average price
     month_num: int               # 1-12
 
-@app.get("/")
-def home():
-    return {"message": "API is running", "models": sorted(lookup)}
+BASE_DIR = Path(__file__).resolve().parent.parent
+UI_FILE = BASE_DIR / "templates" / "index.html"
+
+@app.get("/", response_class=HTMLResponse)
+def serve_ui():
+    return UI_FILE.read_text(encoding="utf-8")
 
 @app.get("/health")
 def health():
