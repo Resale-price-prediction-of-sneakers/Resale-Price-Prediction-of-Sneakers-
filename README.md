@@ -7,6 +7,7 @@ MLOps pipeline for real-time sneaker resale price prediction (GOAT + StockX data
 ## Project structure
 ```
 src/        data.py (features), train.py (training), api.py (FastAPI service)
+templates/  index.html (full-screen web UI for price prediction)
 tests/      pytest tests for data and API
 models/     model.pkl, lookup.json
 data/       raw (tracked by DVC) and processed CSV files
@@ -17,7 +18,6 @@ docker-compose.yml, prometheus.yml   API + Prometheus + Grafana
 ```
 
 ## Data
-
 Monthly sneaker resale prices from GOAT and StockX:
 `sneakerpulse_brand_monthly.csv`, `sneakerpulse_model_monthly_price.csv`,
 `sneakerpulse_same_shoe_12m.csv` (in `data/raw/`). The cleaned and merged 
@@ -100,6 +100,12 @@ All 16 tests run in CI, including the one that needs the raw data.
 ## CI
 GitHub Actions runs the tests and builds the Docker image on every push and pull request.
 
+## Web UI & How to run (Local)
+A split-screen web interface is available at / (templates/index.html served by src/api.py) alongside the prediction API and interactive docs at /docs.
+'''powershell
+uv sync
+uvicorn src.api:app --reload
+
 ## Monitoring
 
 Prometheus and Grafana run alongside the API with Docker Compose.
@@ -131,5 +137,5 @@ Time-split evaluation: The last 3 months are held out for testing (442 train row
 The model is only slightly better than the baseline. The dataset is small, so the focus of this project is the MLOps pipeline (tracking, API, Docker, CI, monitoring) rather than model accuracy. 
 
 ## Future work
-
-More features and hyperparameter tuning.
+-Add more features (such as historical price trends) and perform hyperparameter tuning.
+-Expand the web UI with price history charts and richer input presets.
