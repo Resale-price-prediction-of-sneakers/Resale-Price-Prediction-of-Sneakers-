@@ -101,6 +101,7 @@ All 16 tests run in CI, including the one that needs the raw data.
 GitHub Actions runs the tests and builds the Docker image on every push and pull request.
 
 ## Web UI & How to run (Local)
+
 A split-screen web interface is available at '/' ('templates/index.html' served by 'src/api.py') alongside the prediction API and interactive docs at '/docs'.
 
 '''powershell
@@ -138,6 +139,7 @@ Time-split evaluation: The last 3 months are held out for testing (442 train row
 The model is only slightly better than the baseline. The dataset is small, so the focus of this project is the MLOps pipeline (tracking, API, Docker, CI, monitoring) rather than model accuracy. 
 
 ## Future work
--Add more features (such as historical price trends) and perform hyperparameter tuning.
--Expand the web UI with price history charts and richer input presets.
+- Add more features (such as historical price trends) and perform hyperparameter tuning.
+
+- Expand the web UI with price history charts and richer input presets.
 
