@@ -140,3 +140,4 @@ The model is only slightly better than the baseline. The dataset is small, so th
 ## Future work
 -Add more features (such as historical price trends) and perform hyperparameter tuning.
 -Expand the web UI with price history charts and richer input presets.
+
