@@ -101,7 +101,8 @@ All 16 tests run in CI, including the one that needs the raw data.
 GitHub Actions runs the tests and builds the Docker image on every push and pull request.
 
 ## Web UI & How to run (Local)
-A split-screen web interface is available at / (templates/index.html served by src/api.py) alongside the prediction API and interactive docs at /docs.
+A split-screen web interface is available at '/' ('templates/index.html' served by 'src/api.py') alongside the prediction API and interactive docs at '/docs'.
+
 '''powershell
 uv sync
 uvicorn src.api:app --reload
