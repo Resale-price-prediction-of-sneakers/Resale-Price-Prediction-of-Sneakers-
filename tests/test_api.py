@@ -16,7 +16,8 @@ def _valid_payload(model_name):
 def test_home_lists_models():
     r = client.get("/")
     assert r.status_code == 200
-    assert "models" in r.json()
+    assert "text/html" in r.headers["content-type"]
+    assert "Sneaker Resale Price Prediction" in r.text
 
 def test_predict_known_model():
     model_name = sorted(lookup)[0]
