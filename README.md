@@ -105,7 +105,9 @@ GitHub Actions runs the tests and builds the Docker image on every push and pull
 A split-screen web interface is available at '/' ('templates/index.html' served by 'src/api.py') alongside the prediction API and interactive docs at '/docs'.
 
 '''powershell
+
 uv sync
+
 uvicorn src.api:app --reload
 
 ## Monitoring
