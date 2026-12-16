@@ -248,13 +248,13 @@
 
       <div id="errorBox" class="error-msg"></div>
 
-      <div class="result-main">
+      <div class="result-main" id="resultMain">
         <div class="result-label">Predicted Next Month Price</div>
         <div class="result-price" id="priceOutput">$--.--</div>
         <div class="result-model" id="modelOutput">Model: Not predicted yet</div>
       </div>
 
-      <div class="info-grid">
+      <div class="info-grid" id="infoGrid">
         <div class="info-box">
           <div class="info-title">Price Change</div>
           <div class="info-value" id="changeOutput">--</div>
@@ -275,10 +275,17 @@
     const form = document.getElementById("predictForm");
     const resetBtn = document.getElementById("resetBtn");
     const errorBox = document.getElementById("errorBox");
+    const resultMain = document.getElementById("resultMain");
+    const infoGrid = document.getElementById("infoGrid");
     const priceOutput = document.getElementById("priceOutput");
     const modelOutput = document.getElementById("modelOutput");
     const changeOutput = document.getElementById("changeOutput");
     const statusOutput = document.getElementById("statusOutput");
+
+    function setResultVisible(visible) {
+      resultMain.style.display = visible ? "block" : "none";
+      infoGrid.style.display = visible ? "grid" : "none";
+    }
 
     resetBtn.addEventListener("click", function () {
       document.getElementById("model").value = "Air Force 1";
@@ -288,6 +295,7 @@
       document.getElementById("brand_mean_price_usd").value = "115";
       document.getElementById("month_num").value = "2";
       errorBox.style.display = "none";
+      setResultVisible(true);
       statusOutput.textContent = "Waiting";
       priceOutput.textContent = "$--.--";
       modelOutput.textContent = "Model: Not predicted yet";
@@ -298,8 +306,7 @@
     form.addEventListener("submit", async function (event) {
       event.preventDefault();
       errorBox.style.display = "none";
-      statusOutput.textContent = "Loading...";
-
+      
       const payload = {
         model: document.getElementById("model").value.trim(),
         median_price_usd: parseFloat(document.getElementById("median_price_usd").value),
@@ -319,12 +326,13 @@
         const data = await response.json();
 
         if (!response.ok) {
-          statusOutput.textContent = "Error " + response.status;
+          setResultVisible(false);
           errorBox.textContent = "Error (" + response.status + "): " + JSON.stringify(data.detail || data);
           errorBox.style.display = "block";
           return;
         }
 
+        setResultVisible(true);
         const nextPrice = Number(data.predicted_next_month_price);
         const diff = Number(data.predicted_change);
 
@@ -334,7 +342,7 @@
         changeOutput.className = "info-value " + (diff >= 0 ? "green" : "red");
         statusOutput.textContent = "Success";
       } catch (err) {
-        statusOutput.textContent = "Failed";
+        setResultVisible(false);
         errorBox.textContent = "Server error: " + err.message;
         errorBox.style.display = "block";
       }
